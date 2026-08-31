@@ -73,7 +73,7 @@
             </section>
         </div>
 
-        <!-- OTRAS CATEGORÍAS (Placeholder limpio) -->
+        <!-- OTRAS CATEGORÍAS -->
         <div id="cat-cosmetica" class="category-content"><div class="p-20 text-center text-zinc-300 font-bold uppercase tracking-widest text-xs">Sección de Cosmética</div></div>
         <div id="cat-productos" class="category-content"><div class="p-20 text-center text-zinc-300 font-bold uppercase tracking-widest text-xs">Sección Perros y Gatos</div></div>
         <div id="cat-aves" class="category-content"><div class="p-20 text-center text-zinc-300 font-bold uppercase tracking-widest text-xs">Sección Aves</div></div>
@@ -91,6 +91,25 @@
             for (let i = 0; i < buttons.length; i++) buttons[i].classList.remove("active");
             document.getElementById(tabId).classList.add("active");
             evt.currentTarget.classList.add("active");
+        }
+
+        function filterProducts() {
+            const filter = document.getElementById('productSearch').value.toLowerCase();
+            const cards = document.getElementsByClassName('product-card');
+            const sections = document.getElementsByClassName('category-content');
+            
+            if(filter) {
+                for(let s of sections) s.classList.add('active');
+                for(let c of cards) {
+                    const name = c.getAttribute('data-name').toLowerCase();
+                    c.style.display = name.includes(filter) ? "flex" : "none";
+                }
+            } else {
+                const activeTab = document.querySelector('.tab-button.active').getAttribute('onclick').match(/'([^']+)'/)[1];
+                for(let s of sections) s.classList.remove('active');
+                document.getElementById(activeTab).classList.add('active');
+                for(let c of cards) c.style.display = "flex";
+            }
         }
     </script>
 </body>
