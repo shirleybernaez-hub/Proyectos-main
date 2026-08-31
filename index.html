@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onshift | Estrategia & Diseño</title>
+  <style>
+    :root {
+        --bg-color: #FFFFFF;
+        --text-color: #000000;
+        --accent: #f4f4f4;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        width: 100%;
+    }
+
+    header {
+        padding: 80px 20px 60px 20px; 
+        text-align: center;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .logo-onshift {
+        max-height: 80px;
+        height: auto;
+        width: auto;
+    }
+
+    main {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding-bottom: 80px;
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        width: 90%;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .card {
+        background-color: var(--accent);
+        border-radius: 24px;
+        padding: 40px;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        min-height: 250px;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+  .card-brandbook {
+        
+        background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), 
+                          url("caracas-bakery/recursos/brand-palette.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .card-brandbook:hover {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), 
+                          url("caracas-bakery/recursos/brand-palette.jpg");
+    }
+
+    h2 { margin: 10px 0; font-size: 1.5rem; }
+    p { color: #555; line-height: 1.6; font-size: 0.95rem; }
+
+    @media (max-width: 768px) {
+        .grid-container { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+    <header>
+        <img src="Logo Onshift.png" alt="Onshift Logo" class="logo-onshift">
+    </header>
+
+    <main class="grid-container">
+        
+        <a href="/caracas-bakery/" class="card card-brandbook">
+            <div>
+                <span class="card-tag">Branding / Gastronomía</span>
+                <h2>Caracas Bakery</h2>
+                <p>Evolución de identidad visual y narrativa de marca enfocada en la maestría de la masa.</p>
+            </div>
+        </a>
+
+        <a href="#" class="card">
+            <div>
+                <span class="card-tag">Industrial / Tech</span>
+                <h2>Construtasking</h2>
+                <p>Presencia digital y diseño estratégico para infraestructura y tecnología Fuji.</p>
+            </div>
+        </a>
+
+        <a href="#" class="card">
+            <div>
+                <span class="card-tag">Estrategia / Digital</span>
+                <h2>Thinkphant</h2>
+                <p>Contenido estratégico y despliegue de marca en plataformas digitales.</p>
+            </div>
+        </a>
+
+    </main>
+
+</body>
+</html>
